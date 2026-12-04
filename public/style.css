@@ -1,0 +1,87 @@
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --line: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #2f81f7;
+  --ok: #3fb950;
+  --ng: #f85149;
+  --warn: #d29922;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+}
+header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+}
+h1 { font-size: 16px; margin: 0; font-weight: 600; }
+.guide-pick { display: flex; gap: 8px; align-items: center; }
+select, button, .file-btn {
+  background: var(--panel); color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer;
+}
+button:hover:not(:disabled), .file-btn:hover { border-color: var(--muted); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: #238636; border-color: #2ea043; }
+main { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(320px, 1fr); gap: 16px; padding: 16px; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+
+.video-wrap { position: relative; background: #000; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; aspect-ratio: 4/3; }
+video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.status {
+  position: absolute; top: 10px; left: 10px; font-size: 12px; padding: 2px 10px;
+  border-radius: 999px; background: rgba(0,0,0,.6); border: 1px solid var(--line);
+}
+.status.on { border-color: var(--ok); color: var(--ok); }
+.status.busy { border-color: var(--warn); color: var(--warn); }
+.status.err { border-color: var(--ng); color: var(--ng); }
+.mic { position: absolute; bottom: 10px; left: 10px; width: 120px; height: 6px; background: rgba(255,255,255,.15); border-radius: 3px; overflow: hidden; }
+.mic span { display: block; height: 100%; width: 0; background: var(--ok); transition: width .08s; }
+.controls { display: flex; gap: 8px; margin-top: 10px; }
+.controls select { flex: 1; min-width: 0; }
+.log {
+  margin-top: 10px; height: 180px; overflow-y: auto; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px;
+}
+.log p { margin: 2px 0; }
+.log .you { color: var(--muted); }
+.log .ai { color: var(--text); }
+.log .sys { color: var(--warn); font-size: 12px; }
+
+.progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-bottom: 12px; }
+#progressBar { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.step-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.step-card .num { color: var(--muted); font-size: 13px; }
+.step-card h2 { font-size: 20px; margin: 2px 0 8px; }
+.step-card .instruction { font-size: 16px; margin: 0 0 8px; }
+.step-card .check { color: var(--muted); font-size: 13px; margin: 0; }
+.step-card .caution { color: var(--warn); font-size: 13px; margin: 6px 0 0; }
+
+.power-box { margin-top: 12px; border: 1px solid var(--ng); background: rgba(248,81,73,.08); border-radius: 8px; padding: 10px 14px; }
+.power-box h3 { margin: 0 0 4px; font-size: 15px; color: var(--ng); }
+.power-box p { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.power-box label { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; cursor: pointer; }
+.power-box input { margin-top: 5px; }
+
+.check-result { margin-top: 12px; border-radius: 8px; padding: 10px 14px; border: 1px solid var(--line); background: var(--panel); }
+.check-result.ok { border-color: var(--ok); }
+.check-result.ng { border-color: var(--ng); }
+.check-result.unsure { border-color: var(--warn); }
+.check-result .head { font-weight: 600; }
+.check-result ul { margin: 4px 0; padding-left: 20px; }
+.check-result .sub { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+
+.step-buttons { display: flex; gap: 8px; margin-top: 12px; }
+.step-buttons button { flex: 1; padding: 10px; }
+.parts { margin-top: 14px; color: var(--muted); }
+.parts summary { cursor: pointer; }
+.step-list { margin-top: 10px; padding-left: 22px; color: var(--muted); font-size: 14px; }
+.step-list li { cursor: pointer; padding: 2px 0; }
+.step-list li.current { color: var(--text); font-weight: 600; }
+.step-list li.done { text-decoration: line-through; opacity: .6; }

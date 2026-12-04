@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ロボ組み立てナビ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>ロボ組み立てナビ</h1>
+    <div class="guide-pick">
+      <select id="guideSelect"></select>
+      <label class="file-btn">手順書を読み込む<input type="file" id="guideFile" accept=".json,application/json" hidden /></label>
+    </div>
+  </header>
+
+  <main>
+    <section class="camera">
+      <div class="video-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <div id="status" class="status off">未接続</div>
+        <div id="mic" class="mic"><span></span></div>
+      </div>
+      <div class="controls">
+        <select id="cameraSelect" title="カメラ"></select>
+        <button id="startBtn" class="primary">はじめる</button>
+        <button id="stopBtn" disabled>おわる</button>
+      </div>
+      <div id="log" class="log"></div>
+    </section>
+
+    <section class="steps">
+      <div class="progress"><div id="progressBar"></div></div>
+      <div id="stepCard" class="step-card"></div>
+
+      <div id="powerBox" class="power-box" hidden>
+        <h3>⚡ 電源を入れる前に、自分の目で確認してください</h3>
+        <p>AIの確認だけで電源を入れないでください。見間違えると部品が壊れることがあります。</p>
+        <div id="powerChecks"></div>
+      </div>
+
+      <div id="checkResult" class="check-result" hidden></div>
+
+      <div class="step-buttons">
+        <button id="prevBtn">← 戻る</button>
+        <button id="checkBtn">これで合ってる？</button>
+        <button id="nextBtn" class="primary">次へ →</button>
+      </div>
+
+      <details class="parts">
+        <summary>部品表</summary>
+        <ul id="partsList"></ul>
+      </details>
+      <ol id="stepList" class="step-list"></ol>
+    </section>
+  </main>
+
+  <canvas id="frameCanvas" hidden></canvas>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
