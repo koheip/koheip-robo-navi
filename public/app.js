@@ -205,6 +205,25 @@ function tellAI(text) {
   try { state.session.sendRealtimeInput({ text }); } catch (e) { console.warn(e); }
 }
 
+// ---------- サーバーへの送信（合言葉つき） ----------
+function getPasscode() { try { return localStorage.getItem("robo-navi-passcode") || ""; } catch { return ""; } }
+function setPasscode(v) { try { localStorage.setItem("robo-navi-passcode", v); } catch {} }
+async function api(path, body, retried = false) {
+  const res = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-app-passcode": getPasscode() },
+    body: JSON.stringify(body),
+  });
+  let data = {};
+  try { data = await res.json(); } catch {}
+  if (res.status === 401 && !retried) {
+    const v = prompt("合言葉を入力してください");
+    if (v) { setPasscode(v.trim()); return api(path, body, true); }
+  }
+  if (!res.ok) throw new Error(data.error || `エラー ${res.status}`);
+  return data;
+}
+
 // ---------- 高画質チェック ----------
 function capture(maxSide, quality, square) {
   const v = el.video, c = el.canvas;
@@ -227,17 +246,12 @@ function capture(maxSide, quality, square) {
 }
 async function runCheck() {
   if (state.checking) return { result: "unsure", summary: "いまチェック中です" };
-  const img = capture(1920, 0.9, false);
+  const img = capture(1600, 0.85, false);
   if (!img) return { result: "unsure", summary: "カメラの映像がありません" };
   state.checking = true; renderButtons();
   el.checkResult.hidden = false; el.checkResult.className = "check-result"; el.checkResult.textContent = "高画質の写真でチェック中…";
   try {
-    const res = await fetch("/api/check", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ guide: state.guide, stepIndex: state.step, imageBase64: img }),
-    });
-    const r = await res.json();
-    if (!res.ok) throw new Error(r.error || res.status);
+    const r = await api("/api/check", { guide: state.guide, stepIndex: state.step, imageBase64: img });
     showCheck(r);
     return r;
   } catch (e) {
@@ -345,9 +359,7 @@ el.cameraSelect.onchange = async () => {
 
 async function connectLive() {
   setStatus("接続中…", "busy");
-  const res = await fetch("/api/token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ guide: state.guide }) });
-  const tk = await res.json();
-  if (!res.ok) throw new Error(tk.error || res.status);
+  const tk = await api("/api/token", { guide: state.guide });
 
   const ai = new GoogleGenAI({ apiKey: tk.token, httpOptions: { apiVersion: "v1alpha" } });
   state.session = await ai.live.connect({
