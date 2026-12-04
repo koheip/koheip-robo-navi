@@ -85,3 +85,5 @@ video { width: 100%; height: 100%; object-fit: contain; display: block; }
 .step-list li { cursor: pointer; padding: 2px 0; }
 .step-list li.current { color: var(--text); font-weight: 600; }
 .step-list li.done { text-decoration: line-through; opacity: .6; }
+.step-card .video-link { display: inline-block; margin-top: 8px; color: var(--accent); font-size: 13px; text-decoration: none; }
+.step-card .video-link:hover { text-decoration: underline; }

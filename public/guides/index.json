@@ -1,3 +1,4 @@
 [
+  { "file": "so101-follower.json", "label": "SO-101 フォロワーアーム" },
   { "file": "sample-robot-car.json", "label": "サンプル：2輪ロボットカー（仮の手順）" }
 ]

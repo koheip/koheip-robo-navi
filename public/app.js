@@ -128,6 +128,12 @@ function render() {
   add("p", "instruction", s.instruction);
   add("p", "check", s.check ? "できた状態：" + s.check : "");
   add("p", "caution", s.caution ? "⚠ " + s.caution : "");
+  if (s.video && /^https:\/\//.test(s.video)) {
+    const a = document.createElement("a");
+    a.href = s.video; a.target = "_blank"; a.rel = "noopener"; a.className = "video-link";
+    a.textContent = "▶ この手順の公式動画を見る";
+    el.stepCard.appendChild(a);
+  }
 
   el.powerBox.hidden = !s.power;
   if (s.power) {

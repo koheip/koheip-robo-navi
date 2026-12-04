@@ -1,0 +1,132 @@
+{
+  "title": "SO-101 フォロワーアーム",
+  "description": "Hugging Face LeRobot / TheRobotStudio のオープンソースのロボットアーム SO-101（フォロワー側）の組み立て。サーボは STS3215 7.4V・ギア比1/345（C001）を6個、電源は5Vアダプター。3Dプリント部品は自分で印刷したもの。手順は LeRobot 公式ドキュメント（huggingface.co/docs/lerobot/so101）をもとにしている。ホーンの向きなど細かい位置は公式の動画で確認すること。",
+  "source": "https://huggingface.co/docs/lerobot/so101",
+  "parts": [
+    { "name": "サーボ Feetech STS3215 7.4V ギア比1/345（C001）", "qty": 6 },
+    { "name": "サーボ制御基板（Waveshare型 バスサーボアダプター）", "qty": 1 },
+    { "name": "電源アダプター 5V（プラグ 5.5×2.1mm）", "qty": 1 },
+    { "name": "USB-C ケーブル", "qty": 1 },
+    { "name": "3ピンのモーターケーブル（サーボ付属）", "qty": 6 },
+    { "name": "3Dプリント部品（ベース、モーターホルダー、肩、上腕、前腕、手首、グリッパー、爪）", "qty": "一式" },
+    { "name": "ネジ M2×6mm（小さいほう）", "qty": "多数" },
+    { "name": "ネジ M3×6mm", "qty": "多数" },
+    { "name": "プラスドライバー #0 と #1", "qty": 1 },
+    { "name": "机に固定するクランプ", "qty": 2 }
+  ],
+  "steps": [
+    {
+      "title": "部品をそろえる",
+      "instruction": "サーボ6個、制御基板、5V電源アダプター、USB-Cケーブル、3Dプリント部品、M2×6とM3×6のネジ、ドライバーを作業台に並べてください。",
+      "check": "部品表のものが全部そろっている。サーボのラベルが6個とも 7.4V・C001（1/345）になっている。",
+      "caution": "フォロワーのサーボは6個すべて C001（1/345）です。見た目が同じでもギア比が違うものが混ざらないようにしてください。"
+    },
+    {
+      "title": "3Dプリント部品のサポートを取る",
+      "instruction": "小さいマイナスドライバーなどで、3Dプリント部品のサポート材をきれいに取り除きます。特にモーターが入る穴とネジ穴を確認します。",
+      "check": "モーターが入る部分やネジ穴にサポート材が残っていない。",
+      "caution": "手を切らないよう、刃物は自分の体と反対向きに動かしてください。"
+    },
+    {
+      "title": "制御基板とPCの準備",
+      "instruction": "Waveshare基板のジャンパーを2つとも B（USB）側にします。PCに LeRobot を入れ、USB-Cで基板をPCにつなぎ、lerobot-find-port で基板のポートを調べます。まだモーターはつなぎません。",
+      "check": "ジャンパーが2つとも B 側。PCで基板のポート名（例：/dev/tty.usbmodem… や COM3）がわかっている。",
+      "caution": "ジャンパーの位置は基板の印字で確認してください。"
+    },
+    {
+      "title": "モーターのID設定（1個ずつ）",
+      "instruction": "lerobot-setup-motors --robot.type=so101_follower --robot.port=調べたポート を実行します。画面の指示どおり、指定されたモーター1個だけを基板につないで Enter を押します。順番はグリッパー（ID6）→ 手首回転（ID5）→ 手首曲げ（ID4）→ ひじ（ID3）→ 肩の上げ下げ（ID2）→ 肩の回転（ID1）です。",
+      "check": "6個すべてで「motor id set to ○」と表示された。設定したモーターにIDを書いたシールを貼ってある。",
+      "caution": "基板には毎回モーター1個だけをつなぎます。2個以上つなぐとIDが正しく設定できません。うまくいかないときは、電源・USBケーブル・3ピンケーブルが抜けていないか確認してください。",
+      "power": true,
+      "power_checks": [
+        "電源アダプターが 5V のものである（12V のアダプターではない）",
+        "基板のジャンパーが2つとも B（USB）側になっている",
+        "基板につながっているモーターは1個だけ",
+        "ネジやドライバーなどの金属が基板の上に乗っていない"
+      ]
+    },
+    {
+      "title": "全モーターにケーブルとホーンを付ける",
+      "instruction": "電源とUSBを抜いてから、各モーターに3ピンケーブルを1本ずつ差します。手首回転（ID5）以外のモーターには、ホーンを上下2つとも付けます。上のホーンは M3×6 ネジ1本で止め、下のホーンはネジなしです。",
+      "check": "ID1・2・3・4・6のモーターにホーンが上下2つ付いていて、上のホーンだけネジ1本で止まっている。全モーターにケーブルが1本差さっている。",
+      "caution": "手首回転（ID5）のホーンは、手順「関節5」で1つだけ付けます。"
+    },
+    {
+      "title": "関節1：肩の回転モーターをベースに入れる",
+      "instruction": "肩の回転モーター（ID1）をベースに入れ、M2×6 ネジ4本（上から2本、下から2本）で固定します。次に1つ目のモーターホルダーをかぶせ、M2×6 ネジ2本（左右に1本ずつ）で止めます。",
+      "check": "ID1のモーターがベースにぐらつかずに固定され、モーターホルダーが左右のネジで止まっている。",
+      "caution": "ホーンの向きは公式の Joint1 の動画で確認してください。",
+      "video": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint1_v2.mp4"
+    },
+    {
+      "title": "関節1：肩の部品を付ける",
+      "instruction": "肩の部品を取り付け、M3×6 ネジを上に4本、下に4本使ってしっかり締めます。最後に肩のモーターホルダーを付けます。",
+      "check": "肩の部品が上下合計8本のネジで固定され、手で回すとベースに対してなめらかに回る。肩のモーターホルダーが付いている。",
+      "video": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint1_v2.mp4"
+    },
+    {
+      "title": "関節2：肩の上げ下げモーターと上腕",
+      "instruction": "肩の上げ下げモーター（ID2）を上から差し込み、M2×6 ネジ4本で固定します。次に上腕を、両側それぞれ M3×6 ネジ4本で取り付けます。",
+      "check": "ID2のモーターが4本のネジで固定され、上腕が左右両側4本ずつのネジで付いている。",
+      "caution": "ホーンの向きは公式の Joint2 の動画で確認してください。",
+      "video": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint2_v2.mp4"
+    },
+    {
+      "title": "関節3：ひじのモーターと前腕",
+      "instruction": "ひじのモーター（ID3）を入れて M2×6 ネジ4本で固定します。前腕をID3のモーターに、両側それぞれ M3×6 ネジ4本で取り付けます。",
+      "check": "ID3のモーターが4本のネジで固定され、前腕が左右両側4本ずつのネジで付いている。",
+      "video": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint3_v2.mp4"
+    },
+    {
+      "title": "関節4：手首曲げのモーター",
+      "instruction": "モーターホルダー4をかぶせてから、手首曲げのモーター（ID4）を差し込み、M2×6 ネジ4本で固定します。",
+      "check": "モーターホルダー4が付いていて、ID4のモーターが4本のネジで固定されている。",
+      "video": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint4_v2.mp4"
+    },
+    {
+      "title": "関節5：手首回転のモーター",
+      "instruction": "手首回転のモーター（ID5）を手首ホルダーに入れ、前側から M2×6 ネジ2本で止めます。このモーターにはホーンを1つだけ付けます（M3×6 ネジ1本）。そのあと、手首をID4のモーターに、両側それぞれ M3×6 ネジ4本で取り付けます。",
+      "check": "ID5が手首ホルダーに前の2本のネジで止まり、ホーンが1つだけ付いている。手首がID4に左右4本ずつのネジで付いている。",
+      "video": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint5_v2.mp4"
+    },
+    {
+      "title": "グリッパー：本体を付ける",
+      "instruction": "グリッパー本体をID5のホーンに M3×6 ネジ4本で取り付けます。次にグリッパーのモーター（ID6）を差し込み、両側それぞれ M2×6 ネジ2本で止めます。",
+      "check": "グリッパー本体がID5のホーンに4本のネジで付き、ID6のモーターが左右2本ずつのネジで止まっている。",
+      "video": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Gripper_v2.mp4"
+    },
+    {
+      "title": "グリッパー：爪を付ける",
+      "instruction": "ID6のモーターに上下のホーンを付け（上だけ M3×6 ネジ1本）、グリッパーの爪を両側それぞれ M3×6 ネジ4本で取り付けます。",
+      "check": "爪が左右4本ずつのネジで付いていて、手でゆっくり動かすと開け閉めできる。",
+      "video": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Gripper_v2.mp4"
+    },
+    {
+      "title": "モーターの配線（数珠つなぎ）",
+      "instruction": "3ピンケーブルで、モーターどうしを順番につなぎます（ID6→5→4→3→2→1）。一番最初のモーター（肩の回転、ID1）のケーブルを制御基板につなぎ、基板をアームのベースに取り付けます。",
+      "check": "6個のモーターが1本の線でつながっていて、ID1から基板につながっている。基板がベースに固定されている。",
+      "caution": "ケーブルが関節に挟まったり、強く引っぱられたりしないように、腕を動かしても余裕がある通し方にしてください。"
+    },
+    {
+      "title": "電源とUSBをつなぐ",
+      "instruction": "アームをクランプで机に固定します。画面のチェック項目を確認してから、5V電源アダプターを基板につなぎ、USB-Cで基板とPCをつなぎます。",
+      "check": "アームが机に固定され、基板に電源とUSBがつながっている。",
+      "caution": "電源を入れるとモーターが急に動くことがあるので、アームの周りに手や物を置かないでください。においや異常な熱を感じたら、すぐに電源を抜いてください。",
+      "power": true,
+      "power_checks": [
+        "電源アダプターが 5V のものである（12V のアダプターではない）",
+        "3ピンケーブルがすべて奥まで差さり、挟まったり傷ついたりしていない",
+        "基板の裏の金属部分が、ネジなど他の金属に触れていない",
+        "アームがクランプで机に固定され、周りに手や物がない"
+      ]
+    },
+    {
+      "title": "キャリブレーション",
+      "instruction": "lerobot-calibrate --robot.type=so101_follower --robot.port=ポート --robot.id=好きな名前 を実行します。すべての関節を動かせる範囲の真ん中あたりに置いて Enter を押し、そのあと各関節を端から端までゆっくり動かします。",
+      "check": "キャリブレーションが最後まで終わり、エラーが出ていない。",
+      "caution": "関節を動かすときは、無理な力をかけずにゆっくり動かしてください。",
+      "video": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/calibrate_so101_2.mp4"
+    }
+  ]
+}
